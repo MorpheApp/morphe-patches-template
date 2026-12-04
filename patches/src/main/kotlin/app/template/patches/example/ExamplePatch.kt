@@ -27,7 +27,7 @@ val examplePatch = patch(
         AdLoaderFingerprint.method.addInstructions(
             0,
             """
-                invoke-static {}, $EXTENSION_CLASS;->showAds()Z
+                invoke-static {}, $EXTENSION_CLASS->showAds()Z
                 move-result v0
                 return v0
             """
