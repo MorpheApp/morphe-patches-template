@@ -83,7 +83,10 @@ private fun generatePatchList(version: String, patches: Set<Patch>) {
         "NOTE",
         "Do NOT manually edit this file. This file is automatically updated when " +
                 "semantic release (release.yml) runs. Manually editing this file can break " +
-                "your releases and break third party tools that use this file."
+                "your releases and break third party tools that use this file. " +
+                "If you are not using semantic release, then on every release regenerate this file " +
+                "by running \"./gradlew generatePatchesList\" and commit patches-list.json with " +
+                "patches-bundle.json"
     )
     jsonObject.addProperty("version", version)
     jsonObject.add("patches", gson.toJsonTree(patchesMap))
