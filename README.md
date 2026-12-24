@@ -58,8 +58,62 @@ To start using this template, follow these steps:
    users then have to confirm the new key in Morphe Manager before they get your next release.
 
 10. Set up [AI issue triage](#-ai-issue-triage), or turn it off.
+11. When you no longer need the [example patches](#-example-patches), delete:
+    - `patches/src/main/kotlin/app/template/patches/neocalculator`
+    - `extensions/extension/src/main/java/app/template/extension/neocalculator`
+    - The classes in `extensions/extension/stub/src/main/java`
+
+    Then change the app in [Constants.kt](patches/src/main/kotlin/app/template/patches/shared/Constants.kt).
 
 🎉 You are now ready to start creating patches!
+
+## 📖 Example patches
+
+This template has working patches for [Neo calculator](https://github.com/MorpheApp/neo-calculator), an open source
+app that is made to be patched. It is obfuscated like most real apps, and has ads, analytics, popups, locked features
+and more things that need fixing.
+
+Each patch shows a different way to find or change code, and the comments explain how it works, why it is done that way,
+and what to look out for. Use them as a reference when you write your own patches, or point your AI agent to them.
+The fingerprints of each patch are in `Fingerprints.kt` in the same folder.
+
+| Patch | Shows |
+|---|---|
+| [Unlock Neo+](patches/src/main/kotlin/app/template/patches/neocalculator/plus/UnlockNeoPlusPatch.kt) | **Start here.** Exact class name, `returnEarly()` |
+| [Hide ads](patches/src/main/kotlin/app/template/patches/neocalculator/ads/HideAdsPatch.kt) | Class name in any package, `superclass`, `resourceLiteral()`, extension code, stub classes |
+| [Disable analytics](patches/src/main/kotlin/app/template/patches/neocalculator/analytics/DisableAnalyticsPatch.kt) | Any class of a package, partial strings, inlined code, changing a result in the middle of a method |
+| [Remove unneeded permissions](patches/src/main/kotlin/app/template/patches/neocalculator/permissions/RemovePermissionsPatch.kt) | Manifest changes, `availability` for root installs |
+| [Remove calculator restrictions](patches/src/main/kotlin/app/template/patches/neocalculator/restrictions/RemoveRestrictionsPatch.kt) | Number and character literals, `anyInstruction()`, `MatchFirst()` |
+| [Disable popups](patches/src/main/kotlin/app/template/patches/neocalculator/popups/DisablePopupsPatch.kt) | Unordered `strings`, opcode patterns, `custom`, `matchAll()` |
+| [Closable popups](patches/src/main/kotlin/app/template/patches/neocalculator/popups/ClosablePopupsPatch.kt) | Changing every call of a method in the app, `removeInstruction()` |
+| [Skip splash screen](patches/src/main/kotlin/app/template/patches/neocalculator/splash/SkipSplashScreenPatch.kt) | `interfaces` and lambda classes, `replaceInstruction()` |
+| [Fix AI answers](patches/src/main/kotlin/app/template/patches/neocalculator/ai/FixAiAnswersPatch.kt) | Constructors, searching backwards, several changes in one method, changing a string resource |
+| [Remove conversion fees](patches/src/main/kotlin/app/template/patches/neocalculator/converter/RemoveConversionFeesPatch.kt) | Decimal literals, changing every match |
+| [More converter units](patches/src/main/kotlin/app/template/patches/neocalculator/converter/MoreConverterUnitsPatch.kt) | Creating obfuscated objects in extension code, `cloneParameters()`, temporary registers, methods with several returns |
+| [Extend history](patches/src/main/kotlin/app/template/patches/neocalculator/history/ExtendHistoryPatch.kt) | `classFingerprint`, patch options |
+| [Clean sharing](patches/src/main/kotlin/app/template/patches/neocalculator/share/CleanSharingPatch.kt) | Using one fingerprint in another, calling obfuscated methods, `replaceStrings()` |
+| [Theme](patches/src/main/kotlin/app/template/patches/neocalculator/theme/ThemePatch.kt) | Color options, Material You, `<clinit>` and enums, `registersUsed`, float literals |
+| [Live result](patches/src/main/kotlin/app/template/patches/neocalculator/display/LiveResultPatch.kt) | New feature that uses code of the app, control flow labels |
+| [Display gestures](patches/src/main/kotlin/app/template/patches/neocalculator/display/DisplayGesturesPatch.kt) | New feature that uses an obfuscated class of the app from extension code |
+| [Keyboard support](patches/src/main/kotlin/app/template/patches/neocalculator/keyboard/KeyboardSupportPatch.kt) | New feature that overrides an Android method with `addMethod()` |
+
+These are not shown to the user, and are used by the patches above:
+
+| Patch | Shows |
+|---|---|
+| [Signature check](patches/src/main/kotlin/app/template/patches/neocalculator/misc/signature/BypassSignatureCheckPatch.kt) | Patches that are not shown to the user |
+| [Shared extension](patches/src/main/kotlin/app/template/patches/neocalculator/misc/extension/SharedExtensionPatch.kt) | Adding extension code to the app |
+| [Calculator hook](patches/src/main/kotlin/app/template/patches/neocalculator/misc/calculator/CalculatorHookPatch.kt) | Finding obfuscated fields, `addPatchInterface()` |
+| [Settings](patches/src/main/kotlin/app/template/patches/neocalculator/misc/settings/SettingsPatch.kt) | In-app settings, layout changes, `finalize`, changing extension code while patching |
+
+The extension code is in [extensions/extension](extensions/extension/src/main/java/app/template/extension/neocalculator).
+
+To try the patches, build them with `./gradlew buildAndroid` and use [Morphe Desktop](https://github.com/MorpheApp/morphe-desktop)
+to patch Neo calculator. When developing, also check the fingerprints and the patched app:
+
+```bash
+java -jar morphe-desktop.jar patch --validate --verify-with-sdk=<Android SDK folder> -p <patches.mpp file> <apk file>
+```
 
 ## 🧑‍💻 Dev usage
 
