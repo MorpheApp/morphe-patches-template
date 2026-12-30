@@ -3,6 +3,8 @@ package app.template.extension.neocalculator;
 import static java.lang.Boolean.TRUE;
 
 import app.morphe.extension.shared.settings.BooleanSetting;
+import app.morphe.extension.shared.settings.LongSetting;
+import app.morphe.extension.shared.settings.StringSetting;
 
 /**
  * Settings the user can change in the patched app. They are saved in the preferences of the app.
@@ -14,6 +16,11 @@ public final class Settings {
     public static final BooleanSetting LIVE_RESULT = new BooleanSetting("neo_live_result", TRUE);
     public static final BooleanSetting DISPLAY_GESTURES = new BooleanSetting("neo_display_gestures", TRUE);
     public static final BooleanSetting KEYBOARD = new BooleanSetting("neo_keyboard", TRUE);
+
+    // Settings can also save something that is not shown to the user.
+    // The last two parameters are if the app must restart, and if it is exported together with the other settings.
+    static final StringSetting EXCHANGE_RATES = new StringSetting("neo_exchange_rates", "", false, false);
+    static final LongSetting EXCHANGE_RATES_TIME = new LongSetting("neo_exchange_rates_time", 0L, false, false);
 
     static final BooleanSetting[] ALL = {
             LIVE_RESULT,

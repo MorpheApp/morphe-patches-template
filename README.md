@@ -90,6 +90,7 @@ The fingerprints of each patch are in `Fingerprints.kt` in the same folder.
 | [Fix AI answers](patches/src/main/kotlin/app/template/patches/neocalculator/ai/FixAiAnswersPatch.kt) | Constructors, searching backwards, several changes in one method, changing a string resource |
 | [Remove conversion fees](patches/src/main/kotlin/app/template/patches/neocalculator/converter/RemoveConversionFeesPatch.kt) | Decimal literals, changing every match |
 | [More converter units](patches/src/main/kotlin/app/template/patches/neocalculator/converter/MoreConverterUnitsPatch.kt) | Creating obfuscated objects in extension code, `cloneParameters()`, temporary registers, methods with several returns |
+| [More currencies](patches/src/main/kotlin/app/template/patches/neocalculator/converter/MoreCurrenciesPatch.kt) | Replacing an online service of the app, saving data in settings, finding calls of an obfuscated method |
 | [Extend history](patches/src/main/kotlin/app/template/patches/neocalculator/history/ExtendHistoryPatch.kt) | `classFingerprint`, patch options |
 | [Clean sharing](patches/src/main/kotlin/app/template/patches/neocalculator/share/CleanSharingPatch.kt) | Using one fingerprint in another, calling obfuscated methods, `replaceStrings()` |
 | [Theme](patches/src/main/kotlin/app/template/patches/neocalculator/theme/ThemePatch.kt) | Color options, Material You, `<clinit>` and enums, `registersUsed`, float literals |
