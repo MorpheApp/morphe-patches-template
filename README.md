@@ -61,6 +61,7 @@ To start using this template, follow these steps:
 11. When you no longer need the [example patches](#-example-patches), delete:
     - `patches/src/main/kotlin/app/template/patches/neocalculator`
     - `extensions/extension/src/main/java/app/template/extension/neocalculator`
+    - `patches/src/main/resources/neocalculator`
     - The classes in `extensions/extension/stub/src/main/java`
 
     Then change the app in [Constants.kt](patches/src/main/kotlin/app/template/patches/shared/Constants.kt).
@@ -86,7 +87,9 @@ The fingerprints of each patch are in `Fingerprints.kt` in the same folder.
 | [Remove calculator restrictions](patches/src/main/kotlin/app/template/patches/neocalculator/restrictions/RemoveRestrictionsPatch.kt) | Number and character literals, `anyInstruction()`, `MatchFirst()` |
 | [Disable popups](patches/src/main/kotlin/app/template/patches/neocalculator/popups/DisablePopupsPatch.kt) | Unordered `strings`, opcode patterns, `custom`, `matchAll()` |
 | [Closable popups](patches/src/main/kotlin/app/template/patches/neocalculator/popups/ClosablePopupsPatch.kt) | Changing every call of a method in the app, `removeInstruction()` |
+| [Allow screenshots](patches/src/main/kotlin/app/template/patches/neocalculator/screenshots/AllowScreenshotsPatch.kt) | Replacing every call of an Android method with extension code |
 | [Skip splash screen](patches/src/main/kotlin/app/template/patches/neocalculator/splash/SkipSplashScreenPatch.kt) | `interfaces` and lambda classes, `replaceInstruction()` |
+| [Clear history button](patches/src/main/kotlin/app/template/patches/neocalculator/flags/ClearHistoryPatch.kt) | Feature flags, `insertLiteralOverride()` |
 | [Fix AI answers](patches/src/main/kotlin/app/template/patches/neocalculator/ai/FixAiAnswersPatch.kt) | Constructors, searching backwards, several changes in one method, changing a string resource |
 | [Remove conversion fees](patches/src/main/kotlin/app/template/patches/neocalculator/converter/RemoveConversionFeesPatch.kt) | Decimal literals, changing every match |
 | [More converter units](patches/src/main/kotlin/app/template/patches/neocalculator/converter/MoreConverterUnitsPatch.kt) | Creating obfuscated objects in extension code, `cloneParameters()`, temporary registers, methods with several returns |
@@ -94,9 +97,13 @@ The fingerprints of each patch are in `Fingerprints.kt` in the same folder.
 | [Extend history](patches/src/main/kotlin/app/template/patches/neocalculator/history/ExtendHistoryPatch.kt) | `classFingerprint`, patch options |
 | [Clean sharing](patches/src/main/kotlin/app/template/patches/neocalculator/share/CleanSharingPatch.kt) | Using one fingerprint in another, calling obfuscated methods, `replaceStrings()` |
 | [Theme](patches/src/main/kotlin/app/template/patches/neocalculator/theme/ThemePatch.kt) | Color options, Material You, `<clinit>` and enums, `registersUsed`, float literals |
+| [Custom branding](patches/src/main/kotlin/app/template/patches/neocalculator/branding/CustomBrandingPatch.kt) | Adding files to the app, a file that the user selects, patches that are off by default |
 | [Live result](patches/src/main/kotlin/app/template/patches/neocalculator/display/LiveResultPatch.kt) | New feature that uses code of the app, control flow labels |
 | [Display gestures](patches/src/main/kotlin/app/template/patches/neocalculator/display/DisplayGesturesPatch.kt) | New feature that uses an obfuscated class of the app from extension code |
 | [Keyboard support](patches/src/main/kotlin/app/template/patches/neocalculator/keyboard/KeyboardSupportPatch.kt) | New feature that overrides an Android method with `addMethod()` |
+| [Pause history](patches/src/main/kotlin/app/template/patches/neocalculator/history/PauseHistoryPatch.kt) | New feature that skips a part of a method, `ExternalLabel` |
+| [History time](patches/src/main/kotlin/app/template/patches/neocalculator/history/HistoryTimePatch.kt) | New feature with a new view, changing a class that has no fingerprint, `addInstructionsAtControlFlowLabel()` |
+| [Calculate selected text](patches/src/main/kotlin/app/template/patches/neocalculator/selection/CalculateSelectedTextPatch.kt) | New feature that adds an activity to the app |
 
 These are not shown to the user, and are used by the patches above:
 
@@ -109,6 +116,7 @@ These are not shown to the user, and are used by the patches above:
 | [Settings](patches/src/main/kotlin/app/template/patches/neocalculator/misc/settings/SettingsPatch.kt) | In-app settings, layout changes, `finalize`, changing extension code while patching |
 
 The extension code is in [extensions/extension](extensions/extension/src/main/java/app/template/extension/neocalculator).
+Files that patches add to the app are in [patches/src/main/resources](patches/src/main/resources).
 
 To try the patches, build them with `./gradlew buildAndroid` and use [Morphe Desktop](https://github.com/MorpheApp/morphe-desktop)
 to patch Neo calculator. When developing, also check the fingerprints and the patched app:
@@ -116,6 +124,18 @@ to patch Neo calculator. When developing, also check the fingerprints and the pa
 ```bash
 java -jar morphe-desktop.jar patch --validate --verify-with-sdk=<Android SDK folder> -p <patches.mpp file> <apk file>
 ```
+
+### Practice
+
+Neo calculator has more to fix, and these have no example patch on purpose. Try them to learn how to write your own:
+
+1. **Freeze the prices.** Settings > Neo+ plans raises all prices each time you tap one. Start with the text that is
+   shown when it happens.
+2. **Hide the AI button.** There are at least two ways to find it: the id of the button, or its feature flag.
+3. **Turn off the vibration of the keys.** Look for the Android method that makes a device vibrate. If that works,
+   add a setting for it.
+4. **Remove a single result from the history** by holding it. This needs extension code, and a way to save the changed
+   history.
 
 ## 🧑‍💻 Dev usage
 

@@ -1,5 +1,6 @@
 package app.template.extension.neocalculator;
 
+import static java.lang.Boolean.FALSE;
 import static java.lang.Boolean.TRUE;
 
 import app.morphe.extension.shared.settings.BooleanSetting;
@@ -19,6 +20,9 @@ public final class Settings {
     public static final BooleanSetting LIVE_RESULT = new BooleanSetting("neo_live_result", TRUE);
     public static final BooleanSetting DISPLAY_GESTURES = new BooleanSetting("neo_display_gestures", TRUE);
     public static final BooleanSetting KEYBOARD = new BooleanSetting("neo_keyboard", TRUE);
+    public static final BooleanSetting HISTORY_TIME = new BooleanSetting("neo_history_time", TRUE);
+    // Off until the user turns it on, because it stops something that the app normally does.
+    public static final BooleanSetting PAUSE_HISTORY = new BooleanSetting("neo_pause_history", FALSE);
 
     // Settings can also save something that is not shown to the user.
     // The last two parameters are if the app must restart, and if it is exported together with the other settings.
@@ -29,7 +33,9 @@ public final class Settings {
             HIDE_ADS,
             LIVE_RESULT,
             DISPLAY_GESTURES,
-            KEYBOARD
+            KEYBOARD,
+            HISTORY_TIME,
+            PAUSE_HISTORY
     };
 
     private Settings() {

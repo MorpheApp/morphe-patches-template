@@ -1,9 +1,15 @@
 package app.template.patches.neocalculator.history
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
+import app.morphe.patcher.opcode
+import app.morphe.patcher.resource.ResourceType
+import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
+import com.android.tools.smali.dexlib2.Opcode
 
 /**
  * Reads the history from the preferences.
@@ -36,5 +42,44 @@ internal object TrimHistoryFingerprint : Fingerprint(
     filters = listOf(
         literal(20),
         methodCall(smali = "Ljava/util/List;->remove(I)Ljava/lang/Object;")
+    )
+)
+
+/**
+ * Finishes a calculation: shows the result, saves it to the history, and checks if it's available in this region.
+ *
+ * In the source code, saving is a single call. The compiler copied that entire method into this one:
+ *
+ *     if (answer != "Error") history.add(question, answer)
+ *     if (!regionLock.isLocked(answer)) return true
+ *
+ * Declare the first and the last instruction of the inlined code, to know which part of the method it is.
+ */
+internal object FinishCalculationFingerprint : Fingerprint(
+    returnType = "Z",
+    parameters = listOf(),
+    filters = listOf(
+        string("calculation_finished"),
+        string("Error"),
+        // Skips the code below if the result is an error.
+        opcode(Opcode.IF_NEZ, location = MatchAfterWithin(3)),
+        // The last instruction that belongs to saving.
+        methodCall(smali = $$"Landroid/content/SharedPreferences$Editor;->apply()V")
+    )
+)
+
+/**
+ * Creates the view for a row of the history. It overrides a method of Android, so the name is not obfuscated.
+ */
+internal object GetHistoryRowViewFingerprint : Fingerprint(
+    superclass = "Landroid/widget/BaseAdapter;",
+    name = "getView",
+    filters = listOf(
+        resourceLiteral(ResourceType.ID, "history_expression"),
+        // Reads the text of the calculation. The class of the field is the obfuscated class of a history result.
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            type = "Ljava/lang/String;"
+        )
     )
 )

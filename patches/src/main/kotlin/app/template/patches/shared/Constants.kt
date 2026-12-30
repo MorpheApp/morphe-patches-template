@@ -37,7 +37,7 @@ object Constants {
             // redirect users to these sites. If an app version is not available
             // on ApkMirror or UpToDown, then the user is sent to Google search.
             AppTarget(
-                version = "1.0.0"
+                version = "1.1.0"
                 // Some apps have a different version code for each architecture, all with the same version name.
                 // If only one of them works or has been well tested, then declare it and
                 // Manager will warn if the user tries to patch the wrong file:
