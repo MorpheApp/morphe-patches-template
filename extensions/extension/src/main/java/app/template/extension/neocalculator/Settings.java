@@ -21,6 +21,7 @@ public final class Settings {
     public static final BooleanSetting DISPLAY_GESTURES = new BooleanSetting("neo_display_gestures", TRUE);
     public static final BooleanSetting KEYBOARD = new BooleanSetting("neo_keyboard", TRUE);
     public static final BooleanSetting HISTORY_TIME = new BooleanSetting("neo_history_time", TRUE);
+    public static final BooleanSetting COPY_HISTORY = new BooleanSetting("neo_copy_history", TRUE);
     // Off until the user turns it on, because it stops something that the app normally does.
     public static final BooleanSetting PAUSE_HISTORY = new BooleanSetting("neo_pause_history", FALSE);
 
@@ -35,6 +36,7 @@ public final class Settings {
             DISPLAY_GESTURES,
             KEYBOARD,
             HISTORY_TIME,
+            COPY_HISTORY,
             PAUSE_HISTORY
     };
 

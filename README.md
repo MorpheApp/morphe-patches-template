@@ -96,6 +96,7 @@ The fingerprints of each patch are in `Fingerprints.kt` in the same folder.
 | [More currencies](patches/src/main/kotlin/app/template/patches/neocalculator/converter/MoreCurrenciesPatch.kt) | Replacing an online service of the app, saving data in settings, finding calls of an obfuscated method |
 | [Extend history](patches/src/main/kotlin/app/template/patches/neocalculator/history/ExtendHistoryPatch.kt) | `classFingerprint`, patch options |
 | [Clean sharing](patches/src/main/kotlin/app/template/patches/neocalculator/share/CleanSharingPatch.kt) | Using one fingerprint in another, calling obfuscated methods, `replaceStrings()` |
+| [Remove trial banner](patches/src/main/kotlin/app/template/patches/neocalculator/trial/RemoveTrialBannerPatch.kt) | Finding a method by the code that calls it, `getMethodCalled()` |
 | [Theme](patches/src/main/kotlin/app/template/patches/neocalculator/theme/ThemePatch.kt) | Color options, Material You, `<clinit>` and enums, `registersUsed`, float literals |
 | [Custom branding](patches/src/main/kotlin/app/template/patches/neocalculator/branding/CustomBrandingPatch.kt) | Adding files to the app, a file that the user selects, patches that are off by default |
 | [Live result](patches/src/main/kotlin/app/template/patches/neocalculator/display/LiveResultPatch.kt) | New feature that uses code of the app, control flow labels |
@@ -103,6 +104,7 @@ The fingerprints of each patch are in `Fingerprints.kt` in the same folder.
 | [Keyboard support](patches/src/main/kotlin/app/template/patches/neocalculator/keyboard/KeyboardSupportPatch.kt) | New feature that overrides an Android method with `addMethod()` |
 | [Pause history](patches/src/main/kotlin/app/template/patches/neocalculator/history/PauseHistoryPatch.kt) | New feature that skips a part of a method, `ExternalLabel` |
 | [History time](patches/src/main/kotlin/app/template/patches/neocalculator/history/HistoryTimePatch.kt) | New feature with a new view, changing a class that has no fingerprint, `addInstructionsAtControlFlowLabel()` |
+| [Copy from history](patches/src/main/kotlin/app/template/patches/neocalculator/history/CopyHistoryPatch.kt) | New feature that uses obfuscated fields, finding a field by the code that uses it, `getFieldAccessed()` |
 | [Calculate selected text](patches/src/main/kotlin/app/template/patches/neocalculator/selection/CalculateSelectedTextPatch.kt) | New feature that adds an activity to the app |
 
 These are not shown to the user, and are used by the patches above:
@@ -134,8 +136,8 @@ Neo calculator has more to fix, and these have no example patch on purpose. Try 
 2. **Hide the AI button.** There are at least two ways to find it: the id of the button, or its feature flag.
 3. **Turn off the vibration of the keys.** Look for the Android method that makes a device vibrate. If that works,
    add a setting for it.
-4. **Remove a single result from the history** by holding it. This needs extension code, and a way to save the changed
-   history.
+4. **Remove a single result from the history** with a button next to it. This needs a new view, extension code,
+   and a way to save the changed history. Start with the example patches that change the history.
 
 ## 🧑‍💻 Dev usage
 

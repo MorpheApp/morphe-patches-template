@@ -69,7 +69,27 @@ internal object FinishCalculationFingerprint : Fingerprint(
 )
 
 /**
+ * Creates the history screen, and sets what happens when a row is tapped.
+ */
+internal object CreateHistoryListFingerprint : Fingerprint(
+    returnType = "V",
+    filters = listOf(
+        resourceLiteral(ResourceType.ID, "history_list"),
+        // The method belongs to AdapterView, but the list is a ListView. The smali can have either of the two classes,
+        // so only the name is declared. Names of Android methods are never obfuscated.
+        methodCall(name = "setOnItemClickListener")
+    )
+)
+
+/**
  * Creates the view for a row of the history. It overrides a method of Android, so the name is not obfuscated.
+ *
+ * In the source code it is:
+ *
+ *     view.findViewById<TextView>(R.id.history_expression).text = row.expression
+ *     view.findViewById<TextView>(R.id.history_result).text = NumberFormatter.group(row.result)
+ *
+ * Both fields have the same type, and only the id before each field tells which one it is.
  */
 internal object GetHistoryRowViewFingerprint : Fingerprint(
     superclass = "Landroid/widget/BaseAdapter;",
@@ -77,6 +97,12 @@ internal object GetHistoryRowViewFingerprint : Fingerprint(
     filters = listOf(
         resourceLiteral(ResourceType.ID, "history_expression"),
         // Reads the text of the calculation. The class of the field is the obfuscated class of a history result.
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            type = "Ljava/lang/String;"
+        ),
+        resourceLiteral(ResourceType.ID, "history_result"),
+        // Reads the text of the result.
         fieldAccess(
             opcode = Opcode.IGET_OBJECT,
             type = "Ljava/lang/String;"

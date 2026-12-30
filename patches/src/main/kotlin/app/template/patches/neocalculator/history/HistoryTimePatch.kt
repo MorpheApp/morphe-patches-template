@@ -68,6 +68,7 @@ val historyTimePatch = patch(
                 HISTORY_ENTRY_INTERFACE,
                 "patch_getTime",
                 // The only long (J) of the class. Fails if a new app version adds another one.
+                // See CopyHistoryPatch for how to find a field if others have the same type.
                 fields.single { it.type == "J" }
             )
         }
