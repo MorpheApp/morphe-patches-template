@@ -12,6 +12,8 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
  * The AI rounds the answer to one digit, and adds something if that happens to be correct.
  *
  * Technique: several changes in the middle of the same method, and changing a string of the app.
+ *
+ * Docs: https://github.com/MorpheApp/morphe-patcher/blob/main/docs/2_2_1_fingerprinting.md#-how-to-use-fingerprints
  */
 @Suppress("unused")
 val fixAiAnswersPatch = patch(

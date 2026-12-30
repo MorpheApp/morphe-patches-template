@@ -19,6 +19,9 @@ private const val EXTENSION_CLASS = "Lapp/template/extension/neocalculator/MoreC
  * Adds units to the converter that the app does not have.
  *
  * Techniques: changing what a method returns, and creating objects of an obfuscated class in extension code.
+ *
+ * Docs: "Temporary registers", "cloneParameters" and "Labels" in
+ * https://github.com/MorpheApp/morphe-patcher/blob/main/docs/4_apis.md
  */
 @Suppress("unused")
 val moreConverterUnitsPatch = patch(
@@ -44,6 +47,9 @@ val moreConverterUnitsPatch = patch(
             // register to the method if all are used. Always use t0, t1 and so on if a new register is needed,
             // because overwriting a register the method still uses can break it in ways that are hard to find.
             //
+            // If the app already has a value in a register and the added code uses it, then take the register from an
+            // instruction instead. See DisableAnalyticsPatch.
+            //
             // This method is static, so p0 is the first parameter. The double is p2 and p3.
             """
                 new-instance t0, ${unitConstructor.definingClass}
@@ -65,7 +71,8 @@ val moreConverterUnitsPatch = patch(
                 findInstructionIndicesReversedOrThrow(opcode(Opcode.RETURN_OBJECT)).forEach { index ->
                     val register = getInstruction<OneRegisterInstruction>(index).registerA
 
-                    // Other code can jump to a return. This also runs the added code after a jump, see HistoryTimePatch.
+                    // Other code can jump to a return. This also runs the added
+                    // code after a jump, see HistoryTimePatch.
                     addInstructionsAtControlFlowLabel(
                         index,
                         """

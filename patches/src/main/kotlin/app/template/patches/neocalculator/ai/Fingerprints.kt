@@ -20,6 +20,8 @@ import com.android.tools.smali.dexlib2.Opcode
  *     val wrong = if (guess.compareTo(value) == 0) guess + guess.ulp() else guess
  *
  * Techniques: constructors, and searching backwards.
+ *
+ * Docs: https://github.com/MorpheApp/morphe-patcher/blob/main/docs/2_2_1_fingerprinting.md#-instruction-locations-and-matching-before
  */
 internal object CreateAiPopupFingerprint : Fingerprint(
     superclass = "Landroid/app/Dialog;",

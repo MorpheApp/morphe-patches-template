@@ -27,6 +27,8 @@ import app.morphe.patcher.resourceLiteral
  *
  * Match something unique near the call, and then the call itself. The patch then uses getMethodCalled()
  * to get the method that is called.
+ *
+ * Docs: https://github.com/MorpheApp/morphe-patcher/blob/main/docs/2_2_1_fingerprinting.md#-instruction-locations-and-matching-before
  */
 internal object ShowTrialBannerFingerprint : Fingerprint(
     returnType = "V",

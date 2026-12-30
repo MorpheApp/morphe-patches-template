@@ -13,6 +13,8 @@ import com.android.tools.smali.dexlib2.Opcode
  *
  * Technique: exact class and method names. The app is obfuscated, but its ad SDK keeps the names of its
  * public classes and methods. This is common, so always check the ad SDK before the obfuscated app code.
+ *
+ * Docs: https://github.com/MorpheApp/morphe-patcher/blob/main/docs/2_2_1_fingerprinting.md#-type-declarations
  */
 internal object LoadBannerFingerprint : Fingerprint(
     // Starts with "/" and ends with ";", so this matches the class name in any package.
@@ -38,6 +40,8 @@ internal object ShowFullscreenAdFingerprint : Fingerprint(
  *
  * Technique: the superclass. The class is obfuscated, but it extends an Android class.
  * Android classes are never obfuscated, and neither are methods that override a method of one.
+ *
+ * Docs: https://github.com/MorpheApp/morphe-patcher/blob/main/docs/2_2_1_fingerprinting.md#-superclass-and-interfaces
  */
 internal object SetHistoryRowsFingerprint : Fingerprint(
     superclass = "Landroid/widget/BaseAdapter;",
@@ -69,6 +73,8 @@ internal object SetHistoryRowsFingerprint : Fingerprint(
  * each app version. [resourceLiteral] looks up the id from the resource name while patching.
  *
  * To find the name, search the layout files of the app for the view you want to change.
+ *
+ * Docs: https://github.com/MorpheApp/morphe-patcher/blob/main/docs/2_2_1_fingerprinting.md#-resource-ids-as-literals
  */
 internal object ShowPromoFingerprint : Fingerprint(
     returnType = "V",

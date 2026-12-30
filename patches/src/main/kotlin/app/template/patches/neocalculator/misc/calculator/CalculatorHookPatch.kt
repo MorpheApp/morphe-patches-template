@@ -27,6 +27,8 @@ internal const val CALCULATOR_INTERFACE =
  * and mistakes are only found when the code runs.
  *
  * This patch is not shown to the user. It does not change what the app does, and only other patches use it.
+ *
+ * Docs: https://github.com/MorpheApp/morphe-patcher/blob/main/docs/4_apis.md#-addpatchinterface
  */
 internal val calculatorHookPatch = patch {
     dependsOn(sharedExtensionPatch)
@@ -37,7 +39,7 @@ internal val calculatorHookPatch = patch {
             addPatchInterface(
                 CALCULATOR_INTERFACE,
                 "patch_pressKey",
-                PressKeyFingerprint.method
+                PressKeyFingerprint.originalMethod
             )
 
             // Field of the app: returns the field. If the interface method has a parameter
@@ -55,7 +57,7 @@ internal val calculatorHookPatch = patch {
                 "patch_deleteLastDigit",
                 """
                     const/16 v0, 0x232b
-                    invoke-virtual { p0, v0 }, ${PressKeyFingerprint.method}
+                    invoke-virtual { p0, v0 }, ${PressKeyFingerprint.originalMethod}
                     return-void
                 """
             )

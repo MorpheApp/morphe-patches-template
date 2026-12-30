@@ -21,6 +21,8 @@ private const val EXTENSION_CLASS = "Lapp/template/extension/neocalculator/Keybo
  * Before adding a method, read in the Android documentation when it is called. Here onKeyDown() seems like the
  * obvious choice, but it's only called for keys that no view has used. The enter key would then
  * press the button that has focus.
+ *
+ * Docs: https://github.com/MorpheApp/morphe-patcher/blob/main/docs/4_apis.md#-addmethod
  */
 @Suppress("unused")
 val keyboardSupportPatch = patch(
@@ -49,6 +51,8 @@ val keyboardSupportPatch = patch(
                     accessFlags = listOf(AccessFlags.PUBLIC),
                     returnType = "Z",
                     parameters = listOf("Landroid/view/KeyEvent;"),
+                    // A new method can use any v registers, because no other code is in it.
+                    //
                     // If the extension did not use the key then do what Android does without this method, such as
                     // going back. invoke-super must use the superclass of the class it is added to.
                     // The superclass is obfuscated, so take it from the class.

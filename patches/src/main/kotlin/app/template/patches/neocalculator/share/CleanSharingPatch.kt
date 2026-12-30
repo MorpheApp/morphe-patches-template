@@ -11,6 +11,8 @@ import app.template.patches.shared.Constants.COMPATIBILITY_NEO_CALCULATOR
 
 /**
  * Techniques: calling an obfuscated method of the app, and replacing strings in the entire app.
+ *
+ * Docs: "replaceStrings" in https://github.com/MorpheApp/morphe-patcher/blob/main/docs/4_apis.md
  */
 @Suppress("unused")
 val cleanSharingPatch = patch(
@@ -26,10 +28,13 @@ val cleanSharingPatch = patch(
         //
         // Never write an obfuscated name in smali. A matched method can be used as text, and is written as
         // Lu6;->b(Ljava/lang/String;)V with the names of the app version that is patched.
+        //
+        // Use 'method' to change a method, and 'originalMethod' to only read something from it.
+        // The same is true for 'classDef' and 'originalClassDef'.
         ShareButtonPressedFingerprint.method.addInstructions(
             0,
             """
-                invoke-virtual { p0, p1 }, ${ShareFingerprint.method}
+                invoke-virtual { p0, p1 }, ${ShareFingerprint.originalMethod}
                 return-void
             """
         )

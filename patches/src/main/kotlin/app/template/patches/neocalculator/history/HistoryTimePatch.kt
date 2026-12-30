@@ -27,6 +27,9 @@ private const val HISTORY_ENTRY_INTERFACE =
  *
  * Techniques: adding a new view to a layout, changing a class that has no fingerprint,
  * and adding code at an instruction that other code jumps to.
+ *
+ * Docs: "resourceXml", "mutableClassDefBy", "cloneParameters" and "Labels" in
+ * https://github.com/MorpheApp/morphe-patcher/blob/main/docs/4_apis.md
  */
 @Suppress("unused")
 val historyTimePatch = patch(

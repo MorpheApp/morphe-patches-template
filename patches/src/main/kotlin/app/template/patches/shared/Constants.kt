@@ -9,6 +9,8 @@ object Constants {
      * Neo calculator is an open source app made to be patched, and all example patches are for it:
      * https://github.com/MorpheApp/neo-calculator
      *
+     * Docs: https://github.com/MorpheApp/morphe-patcher/blob/main/docs/2_2_patch_anatomy.md#-additional-tips
+     *
      * TODO: Replace this with the app of your patches.
      */
     val COMPATIBILITY_NEO_CALCULATOR = Compatibility(
@@ -49,6 +51,9 @@ object Constants {
                 //
                 // If there is only one release for each architecture, or if
                 // you are unsure, then do not declare version codes.
+                //
+                // If the app needs more than Android 8 then also declare it, such as minSdk = 28 for Android 9.
+                // Patching with --validate reports an error if it is missing.
             ),
             // "version = null" means the patch works with the latest app target
             // and is expected to work with all future app targets.

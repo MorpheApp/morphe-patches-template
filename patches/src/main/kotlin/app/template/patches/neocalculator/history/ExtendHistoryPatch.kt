@@ -12,6 +12,8 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 /**
  * Technique: patch options. The user chooses the value before patching, and it cannot be changed after that.
  * For something the user can change in the patched app, see SettingsPatch.
+ *
+ * Docs: "Patch options" in https://github.com/MorpheApp/morphe-patcher/blob/main/docs/2_2_patch_anatomy.md
  */
 @Suppress("unused")
 val extendHistoryPatch = patch(

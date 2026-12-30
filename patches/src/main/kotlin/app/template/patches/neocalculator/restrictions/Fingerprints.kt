@@ -18,6 +18,8 @@ import com.android.tools.smali.dexlib2.Opcode
  * The same source code does not always become the same instructions. A different compiler version can use
  * String.equals, Object.equals or Kotlin's own method to compare two strings. [anyInstruction]
  * matches if one of the filters matches, so the patch works with more app versions.
+ *
+ * Docs: https://github.com/MorpheApp/morphe-patcher/blob/main/docs/2_2_1_fingerprinting.md#-instruction-filters
  */
 internal object IsRegionLockedFingerprint : Fingerprint(
     returnType = "Z",

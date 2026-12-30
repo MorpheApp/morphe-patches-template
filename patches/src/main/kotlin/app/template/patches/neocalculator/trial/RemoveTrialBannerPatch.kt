@@ -8,6 +8,8 @@ import app.template.patches.shared.Constants.COMPATIBILITY_NEO_CALCULATOR
 /**
  * Technique: changing a method that cannot be found with a fingerprint, by using the code that calls it.
  * [ShowTrialBannerFingerprint] explains why it cannot be found. See CopyHistoryPatch for the same with a field.
+ *
+ * Docs: https://github.com/MorpheApp/morphe-patcher/blob/main/docs/2_2_1_fingerprinting.md#-how-to-use-fingerprints
  */
 @Suppress("unused")
 val removeTrialBannerPatch = patch(
@@ -20,7 +22,7 @@ val removeTrialBannerPatch = patch(
 
     execute {
         // The fingerprint matches the method that calls isTrial(), and the last filter is the call.
-        // getMethodCalled() finds the method of that call, and it can be changed the same as the method of a fingerprint.
+        // getMethodCalled() finds the method of that call. It can be changed the same as the method of a fingerprint.
         //
         // The call could also be removed here, but the settings screen calls the same method to show the version.
         // Changing the method itself changes every place that uses it.

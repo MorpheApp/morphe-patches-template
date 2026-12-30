@@ -14,6 +14,8 @@ import com.android.tools.smali.dexlib2.Opcode
  *
  * Technique: package name. The class name is obfuscated but its package is not, which happens if the app
  * keeps package names or if a library only obfuscates its internal classes. Declare the package without a class.
+ *
+ * Docs: https://github.com/MorpheApp/morphe-patcher/blob/main/docs/2_2_1_fingerprinting.md#-type-declarations
  */
 internal object LogEventFingerprint : Fingerprint(
     // Starts with "L" but does not end with ";", so this matches all classes that start with it.
@@ -41,6 +43,8 @@ internal object LogEventFingerprint : Fingerprint(
  * That method does not exist in the app. The compiler copied its code to the place that calls it, which is
  * called inlining. This is very common for small methods, so if you cannot find a method in the smali
  * then search for its strings and look at what method they are in.
+ *
+ * Docs: https://github.com/MorpheApp/morphe-patcher/blob/main/docs/2_2_1_fingerprinting.md#-instruction-locations-and-matching-before
  */
 internal object ShowPrivacyPopupFingerprint : Fingerprint(
     definingClass = "/MainActivity;",

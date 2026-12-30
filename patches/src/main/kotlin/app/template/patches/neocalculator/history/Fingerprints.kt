@@ -32,6 +32,8 @@ internal object ReadHistoryFingerprint : Fingerprint(
  *
  * Technique: finding a method by another method of the same class. This method has nothing unique, and
  * many methods remove something from a list. But the class has another method that is easy to find.
+ *
+ * Docs: https://github.com/MorpheApp/morphe-patcher/blob/main/docs/2_2_1_fingerprinting.md#-manually-matching-fingerprints
  */
 internal object TrimHistoryFingerprint : Fingerprint(
     // Finds the class first, and then only searches the methods of that class.
@@ -90,6 +92,10 @@ internal object CreateHistoryListFingerprint : Fingerprint(
  *     view.findViewById<TextView>(R.id.history_result).text = NumberFormatter.group(row.result)
  *
  * Both fields have the same type, and only the id before each field tells which one it is.
+ *
+ * More than one patch uses this fingerprint, and one of them adds code to the method. The match is not updated after
+ * that, so its indices can be wrong for the other patches. They only use the fields of the match, and those are
+ * always correct. A patch that needs an index must call clearMatch() before it uses the fingerprint.
  */
 internal object GetHistoryRowViewFingerprint : Fingerprint(
     superclass = "Landroid/widget/BaseAdapter;",

@@ -12,6 +12,8 @@ import app.template.patches.shared.Constants.COMPATIBILITY_NEO_CALCULATOR
  *
  * Be careful with this. It also changes code of libraries, and code that is added in later app versions.
  * If only some of the calls must change then call the extension instead, see AllowScreenshotsPatch.
+ *
+ * Docs: https://github.com/MorpheApp/morphe-patcher/blob/main/docs/4_apis.md#-matchallmethodindicesforeach
  */
 @Suppress("unused")
 val closablePopupsPatch = patch(

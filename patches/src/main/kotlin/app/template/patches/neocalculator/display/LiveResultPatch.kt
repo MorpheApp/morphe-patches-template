@@ -17,6 +17,8 @@ private const val EXTENSION_CLASS = "Lapp/template/extension/neocalculator/LiveR
  *
  * Technique: new features. Patches are not limited to changing what an app already does. Find the place where the app
  * has the data that is needed, give it to the extension, and use what the extension returns.
+ *
+ * Docs: "Labels" in https://github.com/MorpheApp/morphe-patcher/blob/main/docs/4_apis.md
  */
 @Suppress("unused")
 val liveResultPatch = patch(
@@ -45,8 +47,8 @@ val liveResultPatch = patch(
                 // code, so this only runs if the calculation is not finished. That is what is wanted here,
                 // because the display already shows the result of a finished calculation.
                 //
-                // Use addInstructionsAtControlFlowLabel() if the code must also run after a jump, see HistoryTimePatch. Always check
-                // for a label at the index. Code that runs only some of the time is a common mistake.
+                // Use addInstructionsAtControlFlowLabel() if the code must also run after a jump, see HistoryTimePatch.
+                // Always check for a label at the index. Code that runs only some of the time is a common mistake.
                 addInstructions(
                     moveResultIndex + 1,
                     """

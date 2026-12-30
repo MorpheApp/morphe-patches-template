@@ -10,6 +10,11 @@ import app.template.patches.neocalculator.misc.crashlog.saveCrashLogPatch
  *
  * Technique: a patch without a name is not shown to the user. It is only applied if another patch depends on it.
  * Use this for changes that other patches need to work. A patch is applied once, no matter how many depend on it.
+ *
+ * This app asks Android for its signature, so one method can be changed. If an app reads the signature from its own
+ * APK file, then retainOriginalV1Signature() and retainOriginalV2Signature() can keep the original one in the file.
+ *
+ * Docs: "retainOriginalV1Signature" in https://github.com/MorpheApp/morphe-patcher/blob/main/docs/4_apis.md
  */
 internal val bypassSignatureCheckPatch = patch {
     // Not needed for this patch. All patches depend on this one, so crashes are always saved,

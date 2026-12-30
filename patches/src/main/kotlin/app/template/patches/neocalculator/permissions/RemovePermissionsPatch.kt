@@ -24,6 +24,8 @@ private val PERMISSIONS_TO_REMOVE = setOf(
  *
  * resourceXml() opens any XML file of the app, such as the manifest, a layout or a values file.
  * It must be closed to save the changes, and use { } always does that.
+ *
+ * Docs: "resourceXml" in https://github.com/MorpheApp/morphe-patcher/blob/main/docs/4_apis.md
  */
 @Suppress("unused")
 val removePermissionsPatch = patch(

@@ -85,7 +85,7 @@ The fingerprints of each patch are in `Fingerprints.kt` in the same folder.
 | [Disable analytics](patches/src/main/kotlin/app/template/patches/neocalculator/analytics/DisableAnalyticsPatch.kt) | Any class of a package, partial strings, inlined code, changing a result in the middle of a method |
 | [Remove unneeded permissions](patches/src/main/kotlin/app/template/patches/neocalculator/permissions/RemovePermissionsPatch.kt) | Manifest changes, `availability` for root installs |
 | [Remove calculator restrictions](patches/src/main/kotlin/app/template/patches/neocalculator/restrictions/RemoveRestrictionsPatch.kt) | Number and character literals, `anyInstruction()`, `MatchFirst()` |
-| [Disable popups](patches/src/main/kotlin/app/template/patches/neocalculator/popups/DisablePopupsPatch.kt) | Unordered `strings`, opcode patterns, `custom`, `matchAll()` |
+| [Disable popups](patches/src/main/kotlin/app/template/patches/neocalculator/popups/DisablePopupsPatch.kt) | Unordered `strings`, `isStatic`, opcode patterns, `custom`, `matchAll()` |
 | [Closable popups](patches/src/main/kotlin/app/template/patches/neocalculator/popups/ClosablePopupsPatch.kt) | Changing every call of a method in the app, `removeInstruction()` |
 | [Allow screenshots](patches/src/main/kotlin/app/template/patches/neocalculator/screenshots/AllowScreenshotsPatch.kt) | Replacing every call of an Android method with extension code |
 | [Skip splash screen](patches/src/main/kotlin/app/template/patches/neocalculator/splash/SkipSplashScreenPatch.kt) | `interfaces` and lambda classes, `replaceInstruction()` |
@@ -121,11 +121,26 @@ The extension code is in [extensions/extension](extensions/extension/src/main/ja
 Files that patches add to the app are in [patches/src/main/resources](patches/src/main/resources).
 
 To try the patches, build them with `./gradlew buildAndroid` and use [Morphe Desktop](https://github.com/MorpheApp/morphe-desktop)
-to patch Neo calculator. When developing, also check the fingerprints and the patched app:
+to patch the [Neo calculator APK](https://github.com/MorpheApp/neo-calculator/releases). When developing, also check
+the fingerprints and the patched app:
 
 ```bash
 java -jar morphe-desktop.jar patch --validate --verify-with-sdk=<Android SDK folder> -p <patches.mpp file> <apk file>
 ```
+
+### Documentation
+
+The comments of the example patches link to the part of the documentation that explains more. These are all of the pages:
+
+| Documentation | What it explains |
+|---|---|
+| [Patches](https://github.com/MorpheApp/morphe-patcher/blob/main/docs/2_2_patch_anatomy.md) | Everything a patch can declare: options, dependencies, extensions and `finalize` |
+| [Fingerprints](https://github.com/MorpheApp/morphe-patcher/blob/main/docs/2_2_1_fingerprinting.md) | Finding methods: types, strings, instruction filters and locations, and using the match |
+| [Advanced APIs](https://github.com/MorpheApp/morphe-patcher/blob/main/docs/4_apis.md) | Changing code and resources: registers, labels, `returnEarly()`, `addMethod()`, `resourceXml()` and more |
+| [Conventions](https://github.com/MorpheApp/morphe-patcher/blob/main/docs/3_structure_and_conventions.md) | How to name patches and fingerprints, and how to keep them working after app updates |
+| [Patcher changes](https://github.com/MorpheApp/morphe-patcher/blob/main/docs/5_patcher_changes.md) | What is new in each version. Read this if older patches or tutorials use something that is deprecated |
+| [Morphe patches library](https://github.com/MorpheApp/morphe-patches-library) | Functions and patches that work with many apps, and the `Logger`, `Utils` and settings of extension code |
+| [Morphe patches](https://github.com/MorpheApp/morphe-patches) | Patches for large real apps, with many more fingerprints |
 
 ### Practice
 

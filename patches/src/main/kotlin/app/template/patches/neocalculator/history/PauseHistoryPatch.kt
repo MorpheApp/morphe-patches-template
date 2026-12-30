@@ -16,6 +16,8 @@ private const val EXTENSION_CLASS = "Lapp/template/extension/neocalculator/Pause
  *
  * Technique: skipping a part of a method. The code that saves a calculation is inlined in the middle of the
  * method that also shows the result, so the method cannot return early.
+ *
+ * Docs: "Labels" in https://github.com/MorpheApp/morphe-patcher/blob/main/docs/4_apis.md
  */
 @Suppress("unused")
 val pauseHistoryPatch = patch(
@@ -44,8 +46,8 @@ val pauseHistoryPatch = patch(
                     move-result t0
                     if-nez t0, :history_saved
                 """,
-                // A label for an instruction of the app, so the added code can jump to it. This is the first instruction
-                // after the code to skip. Use the index it has before anything is added.
+                // A label for an instruction of the app, so the added code can jump to it. This is the first
+                // instruction after the code to skip. Use the index it has before anything is added.
                 //
                 // Only skip code that nothing after it needs. If a register is set in the skipped code and
                 // used after it, then the app crashes with a VerifyError as soon as the class is loaded.

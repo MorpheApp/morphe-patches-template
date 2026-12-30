@@ -18,6 +18,8 @@ import com.android.tools.smali.dexlib2.Opcode
  * Technique: decimal numbers. In smali these look like a large number, such as 0x3f9eb851eb851eb8L for 0.03.
  * Declare the number as it is in the source code. It must be a double (0.03) or a float (0.03f), the same
  * as in the app, because they are not the same number in smali.
+ *
+ * Docs: https://github.com/MorpheApp/morphe-patcher/blob/main/docs/2_2_1_fingerprinting.md#-instruction-filters
  */
 internal object CalculateConversionFeesFingerprint : Fingerprint(
     returnType = "L",
@@ -77,6 +79,8 @@ internal object ParseRatesFingerprint : Fingerprint(
  * Downloads the exchange rates.
  *
  * Technique: finding a call of an obfuscated method, by using the method of another fingerprint.
+ *
+ * Docs: https://github.com/MorpheApp/morphe-patcher/blob/main/docs/2_2_1_fingerprinting.md#-using-the-match-of-another-fingerprint
  */
 internal object DownloadRatesFingerprint : Fingerprint(
     classFingerprint = ParseRatesFingerprint,

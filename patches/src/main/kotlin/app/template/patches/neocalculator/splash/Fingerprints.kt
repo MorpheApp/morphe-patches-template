@@ -12,6 +12,8 @@ import app.morphe.patcher.methodCall
  * Technique: interfaces. A lambda of the app becomes an obfuscated class that implements an interface.
  * If the interface is an Android or Java interface, then the interface and its method keep their name.
  * The code of the lambda is not in the method that uses it, so search the lambda classes too.
+ *
+ * Docs: https://github.com/MorpheApp/morphe-patcher/blob/main/docs/2_2_1_fingerprinting.md#-superclass-and-interfaces
  */
 internal object WaitOnSplashScreenFingerprint : Fingerprint(
     interfaces = listOf("Ljava/lang/Runnable;"),

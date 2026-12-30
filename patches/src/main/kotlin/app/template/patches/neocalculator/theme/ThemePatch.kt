@@ -53,6 +53,10 @@ private fun setColor(name: String, color: String) {
  *
  * An app usually has all of its colors in res/values/colors.xml, and changing them there is all that is needed.
  * If a color does not change then the app sets it in code or in a drawable. Search for its hex value.
+ *
+ * Docs:
+ * - "Patch options" in https://github.com/MorpheApp/morphe-patcher/blob/main/docs/2_2_patch_anatomy.md
+ * - "resourceXml" and "registersUsed" in https://github.com/MorpheApp/morphe-patcher/blob/main/docs/4_apis.md
  */
 @Suppress("unused")
 val themePatch = patch(

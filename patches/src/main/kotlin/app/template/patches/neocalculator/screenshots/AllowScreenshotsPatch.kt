@@ -22,6 +22,10 @@ private const val EXTENSION_CLASS = "Lapp/template/extension/neocalculator/Allow
  * The extension can look at the flags and only change the one that matters.
  *
  * Other apps can also use Window.setFlags(), which needs the same change.
+ *
+ * Docs:
+ * - https://github.com/MorpheApp/morphe-patcher/blob/main/docs/4_apis.md#-matchallmethodindicesforeach
+ * - https://github.com/MorpheApp/morphe-patcher/blob/main/docs/4_apis.md#-registersused
  */
 @Suppress("unused")
 val allowScreenshotsPatch = patch(

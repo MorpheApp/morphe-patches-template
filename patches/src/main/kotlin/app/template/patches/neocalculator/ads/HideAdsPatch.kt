@@ -24,6 +24,10 @@ private const val EXTENSION_CLASS = "Lapp/template/extension/neocalculator/HideA
  *
  * The user can turn this off in the settings of the patched app. Without a setting the first
  * way does not need extension code, and returnEarly() is enough. See UnlockNeoPlusPatch.
+ *
+ * Docs:
+ * - Extension code: https://github.com/MorpheApp/morphe-patcher/blob/main/docs/2_2_patch_anatomy.md#-extensions
+ * - "Temporary registers" and "Labels": https://github.com/MorpheApp/morphe-patcher/blob/main/docs/4_apis.md
  */
 @Suppress("unused")
 val hideAdsPatch = patch(
@@ -49,8 +53,11 @@ val hideAdsPatch = patch(
             ShowPromoFingerprint
         ).forEach {
             it.method.addInstructions(
+                // The code is added in front of the instruction with this index. 0 is the start of the method.
                 0,
-                // t0 is a temporary register. The patcher replaces it with a register that the method does not need here.
+                // t0 is a temporary register. The patcher replaces it with a register that the method
+                // does not need here. Never use v0, v1 and so on for this, see MoreConverterUnitsPatch.
+                //
                 // The result is 0 (false) or 1 (true), and if-eqz jumps to the label if it is 0.
                 // A label must be in front of an instruction, and nop is an instruction that does nothing.
                 // The code of the app continues after it.

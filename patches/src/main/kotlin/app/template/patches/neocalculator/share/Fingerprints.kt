@@ -44,13 +44,15 @@ internal object CreateTipPopupFingerprint : Fingerprint(
  * and can only be known while patching, so it's declared inside { } to look it up later.
  *
  * Without the braces it is looked up as soon as this object is created, which can be too early.
+ *
+ * Docs: https://github.com/MorpheApp/morphe-patcher/blob/main/docs/2_2_1_fingerprinting.md#-using-the-match-of-another-fingerprint
  */
 internal object ShareButtonPressedFingerprint : Fingerprint(
     classFingerprint = ShareFingerprint,
     returnType = "V",
     parameters = listOf("Ljava/lang/String;"),
     filters = listOf(
-        newInstance({ CreateTipPopupFingerprint.originalClassDef.type }),
+        newInstance({ CreateTipPopupFingerprint.originalClassDef }),
         methodCall(smali = "Landroid/app/Dialog;->show()V")
     )
 )

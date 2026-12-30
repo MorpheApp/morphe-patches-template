@@ -10,6 +10,8 @@ import app.template.patches.shared.Constants.COMPATIBILITY_NEO_CALCULATOR
  *
  * Technique: returnEarly() with different types. The type of the value must be the same as the
  * return type of the method, so a method that returns a long (J) needs 0L and not 0.
+ *
+ * Docs: "returnEarly" in https://github.com/MorpheApp/morphe-patcher/blob/main/docs/4_apis.md
  */
 @Suppress("unused")
 val removeRestrictionsPatch = patch(

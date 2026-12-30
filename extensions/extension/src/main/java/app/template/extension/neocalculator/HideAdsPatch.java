@@ -32,6 +32,9 @@ public final class HideAdsPatch {
     public static List<Object> hideHistoryAds(List<Object> rows) {
         // Always catch exceptions, so a bug in the patch does not crash the app.
         // Always log them, or nobody will know why the patch does not work.
+        //
+        // Read the log with adb logcat, and search for "morphe:". Messages of printDebug() are not in it unless the
+        // setting BaseSettings.DEBUG_LEVEL is turned on. Use printInfo() to try something quickly.
         try {
             if (!Settings.HIDE_ADS.get()) {
                 return rows;

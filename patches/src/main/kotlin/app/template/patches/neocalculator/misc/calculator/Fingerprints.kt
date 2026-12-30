@@ -25,6 +25,8 @@ import com.android.tools.smali.dexlib2.Opcode
  *     move-result-object v2
  *     check-cast v2, Landroid/widget/TextView;
  *     iput-object v2, p0, Lo0;->p:Landroid/widget/TextView;
+ *
+ * Docs: https://github.com/MorpheApp/morphe-patcher/blob/main/docs/2_2_1_fingerprinting.md#-instruction-filters
  */
 internal object CreateCalculatorFingerprint : Fingerprint(
     name = "<init>",

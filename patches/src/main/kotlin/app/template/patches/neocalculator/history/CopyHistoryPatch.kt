@@ -1,16 +1,15 @@
 package app.template.patches.neocalculator.history
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
+import app.morphe.patcher.util.registersUsed
 import app.template.patches.neocalculator.misc.extension.sharedExtensionPatch
 import app.template.patches.neocalculator.misc.settings.addSetting
 import app.template.patches.neocalculator.misc.settings.settingsPatch
 import app.template.patches.neocalculator.misc.signature.bypassSignatureCheckPatch
 import app.template.patches.shared.Constants.COMPATIBILITY_NEO_CALCULATOR
-import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 
 private const val EXTENSION_CLASS = "Lapp/template/extension/neocalculator/CopyHistoryPatch;"
 
@@ -34,6 +33,8 @@ private const val HISTORY_ENTRY_INTERFACE =
  *
  * The code that shows a row uses both fields, each next to the id of the view that shows it.
  * [GetHistoryRowViewFingerprint] matches the ids and the fields, and getFieldAccessed() returns the field.
+ *
+ * Docs: https://github.com/MorpheApp/morphe-patcher/blob/main/docs/2_2_1_fingerprinting.md#-how-to-use-fingerprints
  */
 @Suppress("unused")
 val copyHistoryPatch = patch(
@@ -68,13 +69,13 @@ val copyHistoryPatch = patch(
 
         CreateHistoryListFingerprint.let {
             it.method.apply {
-                val index = it.instructionMatches.last().index
+                val setListener = it.instructionMatches.last()
 
                 // For a call that is not static, the first register is the object with the method. This is the list.
-                val listRegister = getInstruction<FiveRegisterInstruction>(index).registerC
+                val listRegister = setListener.instruction.registersUsed.first()
 
                 addInstructions(
-                    index + 1,
+                    setListener.index + 1,
                     "invoke-static { v$listRegister }, $EXTENSION_CLASS->" +
                             "onHistoryListCreated(Landroid/widget/AdapterView;)V"
                 )

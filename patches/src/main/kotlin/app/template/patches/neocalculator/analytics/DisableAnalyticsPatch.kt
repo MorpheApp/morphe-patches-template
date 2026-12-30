@@ -13,6 +13,10 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
  *
  * The popup is skipped by making the app think it was already answered. The code that decides this is in the
  * middle of a large method, so the method cannot simply return early.
+ *
+ * Technique: using the index and register of a matched instruction.
+ *
+ * Docs: https://github.com/MorpheApp/morphe-patcher/blob/main/docs/2_2_1_fingerprinting.md#-how-to-use-fingerprints
  */
 @Suppress("unused")
 val disableAnalyticsPatch = patch(

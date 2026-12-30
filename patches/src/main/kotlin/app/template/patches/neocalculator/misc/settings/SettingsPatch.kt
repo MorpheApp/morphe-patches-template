@@ -31,6 +31,10 @@ internal fun addSetting(key: String, title: String) {
  * something that can only be changed while patching, such as resources. Use neither if everybody wants the change.
  *
  * Techniques: adding views to a layout, adding strings, and finalize.
+ *
+ * Docs:
+ * - "Finalization" in https://github.com/MorpheApp/morphe-patcher/blob/main/docs/2_2_patch_anatomy.md
+ * - "resourceXml" in https://github.com/MorpheApp/morphe-patcher/blob/main/docs/4_apis.md
  */
 internal val settingsPatch = patch {
     dependsOn(sharedExtensionPatch)

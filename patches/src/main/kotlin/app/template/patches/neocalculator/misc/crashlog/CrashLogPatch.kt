@@ -13,6 +13,7 @@ import app.template.patches.neocalculator.misc.extension.sharedExtensionPatch
  *
  * Technique: using a patch of the Morphe patches library. Some are functions that need a fingerprint
  * or other details of the app, and they return a patch to use with dependsOn().
+ * All of them are in https://github.com/MorpheApp/morphe-patches-library
  *
  * To try it, crash the patched app with: adb shell am crash app.morphe.neocalculator
  */

@@ -20,6 +20,8 @@ private const val EXTENSION_ACTIVITY = "app.template.extension.neocalculator.Cal
  * Technique: adding an activity to the app. The activity is a class of the extension, and Android can open it after it
  * is declared in the manifest. No code of the app is changed, so there is no fingerprint.
  * Services, receivers and content providers are added in the same way.
+ *
+ * Docs: "resourceXml" in https://github.com/MorpheApp/morphe-patcher/blob/main/docs/4_apis.md
  */
 @Suppress("unused")
 val calculateSelectedTextPatch = patch(

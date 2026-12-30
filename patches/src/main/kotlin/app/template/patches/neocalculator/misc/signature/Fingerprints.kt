@@ -11,6 +11,8 @@ import app.morphe.patcher.string
  *
  * The certificate hash in this method is also a unique string, but it is not declared. It changes
  * if the app is ever signed with another certificate, and the call is unique enough without it.
+ *
+ * Docs: https://github.com/MorpheApp/morphe-patcher/blob/main/docs/2_2_1_fingerprinting.md#-instruction-filters
  */
 internal object IsOriginalSignatureFingerprint : Fingerprint(
     returnType = "Z",

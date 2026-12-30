@@ -10,6 +10,8 @@ import app.template.patches.shared.Constants.COMPATIBILITY_NEO_CALCULATOR
  *
  * Closing a popup after it opened is visible to the user, and not creating it can crash code that expects it.
  * If the app decides to not show it, then the app is doing something it already does all the time.
+ *
+ * Docs: https://github.com/MorpheApp/morphe-patcher/blob/main/docs/2_2_1_fingerprinting.md#-finding-all-methods-a-fingerprint-matches
  */
 @Suppress("unused")
 val disablePopupsPatch = patch(

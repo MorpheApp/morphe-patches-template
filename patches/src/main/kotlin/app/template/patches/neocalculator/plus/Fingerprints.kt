@@ -14,7 +14,8 @@ import com.android.tools.smali.dexlib2.AccessFlags
  * How to write one:
  * 1. Disassemble the app to smali with baksmali or apktool, and open the app in a decompiler such as jadx.
  *    The decompiler is easier to read, but always check the smali. Fingerprints and patches use the real
- *    instructions, and a decompiler hides or changes many of them.
+ *    instructions, and a decompiler hides or changes many of them. Never write a fingerprint from the source code
+ *    of the app, or from what the code probably looks like.
  * 2. Search for something the feature must have, such as a string, a resource id or an Android API call.
  * 3. Declare what is unlikely to change: strings, Android and Java types, access flags, return type,
  *    parameters and the order of the important instructions.
@@ -28,7 +29,19 @@ import com.android.tools.smali.dexlib2.AccessFlags
  * All declarations are optional, and everything declared must match. Declare enough to match one method,
  * but no more than that. Each extra declaration is one more thing that can change and break the patch.
  *
- * Full documentation: https://github.com/MorpheApp/morphe-patcher/blob/main/docs/2_2_1_fingerprinting.md
+ * Declare a fingerprint as an object, the same as here. If it does not match then the error has the name of the object.
+ *
+ * A fingerprint is matched when a patch first uses it, and all patches that use it get the same match. If a patch adds
+ * or removes instructions, then the match has wrong indices for the next patch. If that is a problem then declare a
+ * separate fingerprint for each patch, or call clearMatch() to match it again.
+ *
+ * Docs:
+ * - Everything about fingerprints:
+ *   https://github.com/MorpheApp/morphe-patcher/blob/main/docs/2_2_1_fingerprinting.md
+ * - How types are written and compared:
+ *   https://github.com/MorpheApp/morphe-patcher/blob/main/docs/2_2_1_fingerprinting.md#-type-declarations
+ * - All instruction filters:
+ *   https://github.com/MorpheApp/morphe-patcher/blob/main/docs/2_2_1_fingerprinting.md#-instruction-filters
  *
  * -----
  *
@@ -42,7 +55,9 @@ internal object IsNeoPlusActiveFingerprint : Fingerprint(
     // See LoadBannerFingerprint for a class in any package, and LogEventFingerprint for any class of a package.
     definingClass = "Lapp/morphe/neocalculator/plus/NeoPlus;",
 
-    // If declared, then all access flags of the method must match and not only these.
+    // If declared, then all access flags of the method must match and not only these. Flags such as public and
+    // final can change with an app update, so this is often better left out. If it only matters that a method is
+    // static or not, then declare isStatic instead. See IsUpdatePopupDueFingerprint.
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
 
     // Z is boolean. The other types are: V void, B byte, S short, C char, I int, J long, F float, D double,

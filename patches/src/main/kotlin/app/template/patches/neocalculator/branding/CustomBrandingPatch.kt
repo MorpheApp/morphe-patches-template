@@ -22,6 +22,10 @@ private const val ICON_NAME = "patches_launcher_foreground"
  * Techniques: adding files to the app, options without a default value, and a patch that is not selected by default.
  *
  * Files of a patch are in patches/src/main/resources, and become part of the mpp file.
+ *
+ * Docs:
+ * - "Patch options" in https://github.com/MorpheApp/morphe-patcher/blob/main/docs/2_2_patch_anatomy.md
+ * - "resourceFile" and "resourceXml" in https://github.com/MorpheApp/morphe-patcher/blob/main/docs/4_apis.md
  */
 @Suppress("unused")
 val customBrandingPatch = patch(

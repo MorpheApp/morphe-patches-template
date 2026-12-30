@@ -15,6 +15,10 @@ import app.morphe.patches.all.misc.extension.sharedExtensionPatch
  *
  * Without the Morphe patches library an extension is added to the app with extendWith("extensions/extension.mpe"),
  * which can be declared in any patch.
+ *
+ * Docs:
+ * - Extensions: https://github.com/MorpheApp/morphe-patcher/blob/main/docs/2_2_patch_anatomy.md#-extensions
+ * - The library: https://github.com/MorpheApp/morphe-patches-library
  */
 internal val sharedExtensionPatch = sharedExtensionPatch(
     "extension",
