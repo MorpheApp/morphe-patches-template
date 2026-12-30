@@ -104,6 +104,7 @@ These are not shown to the user, and are used by the patches above:
 |---|---|
 | [Signature check](patches/src/main/kotlin/app/template/patches/neocalculator/misc/signature/BypassSignatureCheckPatch.kt) | Patches that are not shown to the user |
 | [Shared extension](patches/src/main/kotlin/app/template/patches/neocalculator/misc/extension/SharedExtensionPatch.kt) | Adding extension code to the app |
+| [Crash log](patches/src/main/kotlin/app/template/patches/neocalculator/misc/crashlog/CrashLogPatch.kt) | Using a patch of the Morphe patches library, saving a file when the app crashes |
 | [Calculator hook](patches/src/main/kotlin/app/template/patches/neocalculator/misc/calculator/CalculatorHookPatch.kt) | Finding obfuscated fields, `addPatchInterface()` |
 | [Settings](patches/src/main/kotlin/app/template/patches/neocalculator/misc/settings/SettingsPatch.kt) | In-app settings, layout changes, `finalize`, changing extension code while patching |
 

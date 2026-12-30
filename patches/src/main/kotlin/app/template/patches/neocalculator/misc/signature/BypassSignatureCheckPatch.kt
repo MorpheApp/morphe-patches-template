@@ -2,6 +2,7 @@ package app.template.patches.neocalculator.misc.signature
 
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
+import app.template.patches.neocalculator.misc.crashlog.saveCrashLogPatch
 
 /**
  * A patched app cannot be signed with the certificate of the original app, and many apps check for that.
@@ -11,6 +12,10 @@ import app.morphe.patcher.util.returnEarly
  * Use this for changes that other patches need to work. A patch is applied once, no matter how many depend on it.
  */
 internal val bypassSignatureCheckPatch = patch {
+    // Not needed for this patch. All patches depend on this one, so crashes are always saved,
+    // no matter which patches the user selects.
+    dependsOn(saveCrashLogPatch)
+
     execute {
         IsOriginalSignatureFingerprint.method.returnEarly(true)
     }
