@@ -26,7 +26,7 @@ val disableAnalyticsPatch = patch(
     execute {
         LogEventFingerprint.method.returnEarly()
 
-        MainActivityOnCreateFingerprint.let {
+        ShowPrivacyPopupFingerprint.let {
             it.method.apply {
                 // instructionMatches has one match for each declared filter, in the same order.
                 val moveResultIndex = it.instructionMatches.last().index

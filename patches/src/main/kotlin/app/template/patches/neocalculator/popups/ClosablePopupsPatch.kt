@@ -11,6 +11,7 @@ import app.template.patches.shared.Constants.COMPATIBILITY_NEO_CALCULATOR
  * Technique: changing every use of an Android method in the entire app, without a fingerprint for each of them.
  *
  * Be careful with this. It also changes code of libraries, and code that is added in later app versions.
+ * If only some of the calls must change then call the extension instead, see AllowScreenshotsPatch.
  */
 @Suppress("unused")
 val closablePopupsPatch = patch(

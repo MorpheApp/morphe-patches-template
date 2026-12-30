@@ -42,7 +42,7 @@ internal object LogEventFingerprint : Fingerprint(
  * called inlining. This is very common for small methods, so if you cannot find a method in the smali
  * then search for its strings and look at what method they are in.
  */
-internal object MainActivityOnCreateFingerprint : Fingerprint(
+internal object ShowPrivacyPopupFingerprint : Fingerprint(
     definingClass = "/MainActivity;",
     name = "onCreate",
     returnType = "V",

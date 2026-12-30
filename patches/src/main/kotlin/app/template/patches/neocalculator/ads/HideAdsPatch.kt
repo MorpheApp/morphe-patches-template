@@ -50,6 +50,7 @@ val hideAdsPatch = patch(
         ).forEach {
             it.method.addInstructions(
                 0,
+                // t0 is a temporary register. The patcher replaces it with a register that the method does not need here.
                 // The result is 0 (false) or 1 (true), and if-eqz jumps to the label if it is 0.
                 // A label must be in front of an instruction, and nop is an instruction that does nothing.
                 // The code of the app continues after it.

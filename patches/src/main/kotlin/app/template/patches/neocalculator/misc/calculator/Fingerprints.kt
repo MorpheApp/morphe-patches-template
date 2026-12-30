@@ -30,6 +30,8 @@ internal object CreateCalculatorFingerprint : Fingerprint(
     name = "<init>",
     returnType = "V",
     parameters = listOf(
+        // The source code has android.app.Activity here. The compiler changed it because the app only
+        // uses it with MainActivity. Always take the types from the smali, and not from the source code.
         "Lapp/morphe/neocalculator/MainActivity;",
         "[Ljava/lang/String;"
     ),

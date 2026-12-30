@@ -4,6 +4,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.opcode
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.cloneParameters
 import app.morphe.patcher.util.findInstructionIndicesReversedOrThrow
 import app.template.patches.neocalculator.misc.extension.sharedExtensionPatch
@@ -64,7 +65,8 @@ val moreConverterUnitsPatch = patch(
                 findInstructionIndicesReversedOrThrow(opcode(Opcode.RETURN_OBJECT)).forEach { index ->
                     val register = getInstruction<OneRegisterInstruction>(index).registerA
 
-                    addInstructions(
+                    // Other code can jump to a return. This also runs the added code after a jump, see HistoryTimePatch.
+                    addInstructionsAtControlFlowLabel(
                         index,
                         """
                             invoke-static { p0, v$register }, $EXTENSION_CLASS->addUnits(Ljava/lang/Enum;Ljava/util/List;)Ljava/util/List;

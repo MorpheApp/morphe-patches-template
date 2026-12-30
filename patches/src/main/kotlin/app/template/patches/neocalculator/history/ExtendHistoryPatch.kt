@@ -22,7 +22,8 @@ val extendHistoryPatch = patch(
 
     dependsOn(bypassSignatureCheckPatch)
 
-    // There are also stringOption, booleanOption, intOption, colorOption, imageOption and others.
+    // There are also stringOption, booleanOption, intOption and others. See ThemePatch for more of them,
+    // and CustomBrandingPatch for a file that the user selects.
     val historyLimit by intSliderOption(
         // Used on the command line (-OhistoryLimit=100) and to save what the user selected. Do not change it later.
         key = "historyLimit",

@@ -45,7 +45,7 @@ val liveResultPatch = patch(
                 // code, so this only runs if the calculation is not finished. That is what is wanted here,
                 // because the display already shows the result of a finished calculation.
                 //
-                // Use addInstructionsAtControlFlowLabel() if the code must also run after a jump. Always check
+                // Use addInstructionsAtControlFlowLabel() if the code must also run after a jump, see HistoryTimePatch. Always check
                 // for a label at the index. Code that runs only some of the time is a common mistake.
                 addInstructions(
                     moveResultIndex + 1,

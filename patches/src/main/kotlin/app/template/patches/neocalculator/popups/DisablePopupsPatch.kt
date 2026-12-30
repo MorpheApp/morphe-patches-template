@@ -31,6 +31,7 @@ val disablePopupsPatch = patch(
 
         // Without a version number the app thinks there is no newer version.
         // Before returning null, check that the code calling the method allows it.
+        // "as Void?" is only needed because Kotlin does not know which returnEarly() a plain null is for.
         GetLatestVersionFingerprint.method.returnEarly(null as Void?)
 
         // Find all methods that match, instead of only the first. The range is how many are allowed:
