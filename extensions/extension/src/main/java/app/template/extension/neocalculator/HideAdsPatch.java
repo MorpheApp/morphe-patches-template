@@ -22,10 +22,21 @@ public final class HideAdsPatch {
      * and return type must be the same as in the smali code of the patch. Nothing checks this while building,
      * and a mistake crashes the app with NoSuchMethodError when the method is called.
      */
+    public static boolean hideAds() {
+        return Settings.HIDE_ADS.get();
+    }
+
+    /**
+     * Injection point.
+     */
     public static List<Object> hideHistoryAds(List<Object> rows) {
         // Always catch exceptions, so a bug in the patch does not crash the app.
         // Always log them, or nobody will know why the patch does not work.
         try {
+            if (!Settings.HIDE_ADS.get()) {
+                return rows;
+            }
+
             // Make a copy, because it's not known if the list of the app can be changed.
             List<Object> filtered = new ArrayList<>(rows.size());
 

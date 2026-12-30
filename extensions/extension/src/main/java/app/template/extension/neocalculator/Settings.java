@@ -13,6 +13,9 @@ import app.morphe.extension.shared.settings.StringSetting;
  */
 public final class Settings {
     // The key is used to save the setting. Changing it loses what the user has set.
+    // The last parameter is for settings that are only used while the screen is created.
+    // SettingsPatch then creates the screen again if the setting is changed.
+    public static final BooleanSetting HIDE_ADS = new BooleanSetting("neo_hide_ads", TRUE, true);
     public static final BooleanSetting LIVE_RESULT = new BooleanSetting("neo_live_result", TRUE);
     public static final BooleanSetting DISPLAY_GESTURES = new BooleanSetting("neo_display_gestures", TRUE);
     public static final BooleanSetting KEYBOARD = new BooleanSetting("neo_keyboard", TRUE);
@@ -23,6 +26,7 @@ public final class Settings {
     static final LongSetting EXCHANGE_RATES_TIME = new LongSetting("neo_exchange_rates_time", 0L, false, false);
 
     static final BooleanSetting[] ALL = {
+            HIDE_ADS,
             LIVE_RESULT,
             DISPLAY_GESTURES,
             KEYBOARD

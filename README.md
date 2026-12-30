@@ -80,7 +80,7 @@ The fingerprints of each patch are in `Fingerprints.kt` in the same folder.
 | Patch | Shows |
 |---|---|
 | [Unlock Neo+](patches/src/main/kotlin/app/template/patches/neocalculator/plus/UnlockNeoPlusPatch.kt) | **Start here.** Exact class name, `returnEarly()` |
-| [Hide ads](patches/src/main/kotlin/app/template/patches/neocalculator/ads/HideAdsPatch.kt) | Class name in any package, `superclass`, `resourceLiteral()`, extension code, stub classes |
+| [Hide ads](patches/src/main/kotlin/app/template/patches/neocalculator/ads/HideAdsPatch.kt) | Class name in any package, `superclass`, `resourceLiteral()`, extension code, stub classes, turning a patch on and off with a setting |
 | [Disable analytics](patches/src/main/kotlin/app/template/patches/neocalculator/analytics/DisableAnalyticsPatch.kt) | Any class of a package, partial strings, inlined code, changing a result in the middle of a method |
 | [Remove unneeded permissions](patches/src/main/kotlin/app/template/patches/neocalculator/permissions/RemovePermissionsPatch.kt) | Manifest changes, `availability` for root installs |
 | [Remove calculator restrictions](patches/src/main/kotlin/app/template/patches/neocalculator/restrictions/RemoveRestrictionsPatch.kt) | Number and character literals, `anyInstruction()`, `MatchFirst()` |

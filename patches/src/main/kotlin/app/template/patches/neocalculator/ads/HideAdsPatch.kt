@@ -2,8 +2,9 @@ package app.template.patches.neocalculator.ads
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.returnEarly
 import app.template.patches.neocalculator.misc.extension.sharedExtensionPatch
+import app.template.patches.neocalculator.misc.settings.addSetting
+import app.template.patches.neocalculator.misc.settings.settingsPatch
 import app.template.patches.neocalculator.misc.signature.bypassSignatureCheckPatch
 import app.template.patches.shared.Constants.COMPATIBILITY_NEO_CALCULATOR
 
@@ -20,27 +21,48 @@ private const val EXTENSION_CLASS = "Lapp/template/extension/neocalculator/HideA
  *
  * - Ads in the history: Results and ads are in the same list, so the ads must be removed from the list.
  *   This is done by extension code, which is Java code that the patch adds to the app.
+ *
+ * The user can turn this off in the settings of the patched app. Without a setting the first
+ * way does not need extension code, and returnEarly() is enough. See UnlockNeoPlusPatch.
  */
 @Suppress("unused")
 val hideAdsPatch = patch(
     name = "Hide ads",
-    description = "Hides banners, fullscreen ads, ads in the history and the Neo+ sale."
+    description = "Adds an option to hide banners, fullscreen ads, ads in the history and the Neo+ sale."
 ) {
     compatibleWith(COMPATIBILITY_NEO_CALCULATOR)
 
     // Any patch that calls extension code must depend on the patch that adds it to the app.
     dependsOn(
         sharedExtensionPatch,
+        settingsPatch,
         bypassSignatureCheckPatch
     )
 
     execute {
-        // Return from each method before it does anything.
+        addSetting("neo_hide_ads", "Hide ads")
+
+        // Return from each method before it does anything, but only if the setting is on.
         listOf(
             LoadBannerFingerprint,
             ShowFullscreenAdFingerprint,
             ShowPromoFingerprint
-        ).forEach { it.method.returnEarly() }
+        ).forEach {
+            it.method.addInstructions(
+                0,
+                // The result is 0 (false) or 1 (true), and if-eqz jumps to the label if it is 0.
+                // A label must be in front of an instruction, and nop is an instruction that does nothing.
+                // The code of the app continues after it.
+                """
+                    invoke-static { }, $EXTENSION_CLASS->hideAds()Z
+                    move-result t0
+                    if-eqz t0, :show
+                    return-void
+                    :show
+                    nop
+                """
+            )
+        }
 
         // Replace the list that is given to the method with a list without ads.
         //
