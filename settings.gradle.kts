@@ -8,7 +8,7 @@ pluginManagement {
 }
 
 plugins {
-    id("software.morphe.patches") version "2.4.0-dev.1"
+    id("software.morphe.patches") version "2.4.0"
 }
 
 configure<app.morphe.patches.gradle.SettingsExtension> {

@@ -1,6 +1,6 @@
 [versions]
-morphe-patcher = "2.10.0-dev.7"
-morphe-patches-library = "2.4.1"
+morphe-patcher = "2.10.0"
+morphe-patches-library = "2.5.1"
 annotation = "1.11.0"
 gson = "2.15.0"
 animalsniffer = "2.0.1"
