@@ -97,6 +97,7 @@ The fingerprints of each patch are in `Fingerprints.kt` in the same folder.
 | [Extend history](patches/src/main/kotlin/app/template/patches/neocalculator/history/ExtendHistoryPatch.kt) | `classFingerprint`, patch options |
 | [Clean sharing](patches/src/main/kotlin/app/template/patches/neocalculator/share/CleanSharingPatch.kt) | Using one fingerprint in another, calling obfuscated methods, `replaceStrings()` |
 | [Remove trial banner](patches/src/main/kotlin/app/template/patches/neocalculator/trial/RemoveTrialBannerPatch.kt) | Finding a method by the code that calls it, `getMethodCalled()` |
+| [Remove display fatigue](patches/src/main/kotlin/app/template/patches/neocalculator/display/RemoveDisplayFatiguePatch.kt) | Finding what sets a value, by following its register with `findRegisterSource()` |
 | [Theme](patches/src/main/kotlin/app/template/patches/neocalculator/theme/ThemePatch.kt) | Color options, Material You, `<clinit>` and enums, `registersUsed`, float literals |
 | [Custom branding](patches/src/main/kotlin/app/template/patches/neocalculator/branding/CustomBrandingPatch.kt) | Adding files to the app, a file that the user selects, patches that are off by default |
 | [Live result](patches/src/main/kotlin/app/template/patches/neocalculator/display/LiveResultPatch.kt) | New feature that uses code of the app, control flow labels |

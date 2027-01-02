@@ -1,12 +1,10 @@
 [versions]
-morphe-patcher = "2.9.2"
-morphe-patches-library = "2.4.1"
-#noinspection GradleDependency
-smali = "a68ae1212f"
-annotation = "1.10.0"
+morphe-patcher = "2.10.0"
+morphe-patches-library = "2.5.1"
+annotation = "1.11.0"
 gson = "2.15.0"
 animalsniffer = "2.0.1"
-gummy-bears = "0.16.0"
+gummy-bears = "0.18.1"
 
 [libraries]
 annotation = { module = "androidx.annotation:annotation", version.ref = "annotation" }
